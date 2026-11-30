@@ -1,7 +1,7 @@
 # Adding an event
 
 Events appear under [Upcoming Events](https://www.vhp4safety.nl/events/), soonest first, which you reach from [News & Events](https://www.vhp4safety.nl/news/).
-Once the date has passed, an event moves to the [Archive](https://www.vhp4safety.nl/events/archive/) by itself; the site is rebuilt every night for this.
+Once its last day has passed, an event moves to the [Archive](https://www.vhp4safety.nl/events/archive/) by itself; the site is rebuilt every night for this.
 This replaces *Content → Agenda → Create new agenda item* in the Sciencrew dashboard.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to edit files on GitHub.
 
@@ -43,7 +43,7 @@ summary: From 13 to 16 September 2026, the 60th Congress of the European Societi
 | --- | --- | --- |
 | `title:` | yes | Name of the event |
 | `layout: article` | yes | Always `article` for events |
-| `date:` | yes | (First) day of the event as `YYYY-MM-DD`; decides whether it is upcoming or in the archive |
+| `date:` | yes | (First) day of the event as `YYYY-MM-DD`; with `end:`, decides whether it is upcoming or in the archive |
 | `end:` | no | Last day, for events of more than one day, as `YYYY-MM-DD` |
 | `time:` | no | For example `13:00-14:30 CET` |
 | `location:` | no | City and country, a venue, or `Online` |
@@ -52,14 +52,18 @@ summary: From 13 to 16 September 2026, the 60th Congress of the European Societi
 | `image:` | no | Image shown on the event card (the *featured image* in Sciencrew) |
 | `summary:` | no | One or two sentences for the card and for search engines |
 | `intro:` | no | Bold opening line, shown under the title and on the card |
+| `featured: yes` | no | Also show the event in the home page *Spotlight* until it is over |
 
 The text after `---` is HTML, as for news items; see the table in [ADDING_NEWS.md](ADDING_NEWS.md#writing-the-text).
 Include a link to the registration or the organiser's page.
 
-## Announcing the event as news
+## Showing the event in the Spotlight
 
-An event does not appear in the home page *Spotlight*.
-To draw attention to it there, also write a short news item with `featured: yes` that links to the event page (see [ADDING_NEWS.md](ADDING_NEWS.md)), for example `<a href="/events/eurotox-congress-2026/">EUROTOX 2026</a>`.
+Add `featured: yes` to the header to show an upcoming event in the home page *Spotlight*.
+It leaves the Spotlight by itself after its last day (`end:`, or else `date:`).
+The Spotlight shows only four items and upcoming events come first, so use this only for the most important events.
+
+To say more about an event than its page does, you can also write a news item that links to the event page (see [ADDING_NEWS.md](ADDING_NEWS.md)), for example `<a href="/events/eurotox-congress-2026/">EUROTOX 2026</a>`.
 
 ## After the event
 

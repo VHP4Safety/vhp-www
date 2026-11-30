@@ -67,6 +67,14 @@ class Page:
         except ValueError:
             return None
 
+    @property
+    def last_day(self):
+        """`end:` for events of more than one day, otherwise `date:`."""
+        try:
+            return date.fromisoformat(self["end"])
+        except ValueError:
+            return self.date
+
 
 _cache = {}
 
@@ -95,10 +103,10 @@ def cards(*sections, featured=False, tag="", category="", when="", limit=0, labe
     """Tiled overview of pages in one or more content folders.
 
     sections  folders below content/, e.g. "news", "events", "about/crew"
-    featured  only pages with `featured: yes` in their header
+    featured  only pages with `featured: yes` in their header; events only until their last day
     tag       only pages whose `tags:` contain this word
     category  only pages with this `category:`
-    when      "upcoming" or "past" (compares `date:` with today, for events)
+    when      "upcoming" or "past" (compares `end:`, or else `date:`, with today, for events)
     limit     show at most this many
     label     replace the category label on every card
     """
@@ -110,13 +118,15 @@ def cards(*sections, featured=False, tag="", category="", when="", limit=0, labe
             continue
         if featured and p["featured"] != "yes":
             continue
+        if featured and folder == "events" and p.last_day < today:
+            continue
         if tag and tag.lower() not in [t.strip().lower() for t in p["tags"].split(",")]:
             continue
         if category and p["category"] != category:
             continue
-        if when == "upcoming" and p.date < today:
+        if when == "upcoming" and p.last_day < today:
             continue
-        if when == "past" and p.date >= today:
+        if when == "past" and p.last_day >= today:
             continue
         found.append(p)
     found.sort(key=lambda p: p.date, reverse=(when != "upcoming"))
