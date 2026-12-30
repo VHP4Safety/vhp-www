@@ -32,6 +32,7 @@ If you prefer working on your own computer, see the [README](README.md) for a li
 | Add a news item to [News & Events](https://www.vhp4safety.nl/news/) | [ADDING_NEWS.md](ADDING_NEWS.md) |
 | Add an event to [Upcoming Events](https://www.vhp4safety.nl/events/) (and later the [Archive](https://www.vhp4safety.nl/events/archive/)) | [ADDING_EVENTS.md](ADDING_EVENTS.md) |
 | Add LinkedIn posts to the [social feed](https://www.vhp4safety.nl/social/) | [ADDING_LINKEDIN_POSTS.md](ADDING_LINKEDIN_POSTS.md) |
+| Add PeerTube videos to the [videos page](https://www.vhp4safety.nl/explore/videos/) | [ADDING_PEERTUBES.md](ADDING_PEERTUBES.md) |
 | Change the home page | [below](#editing-the-landing-page) |
 | Change another page (About, Partners, Research Lines, Contact, ...) | edit its file in `content/`, see the table below |
 

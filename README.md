@@ -23,6 +23,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | Social feed posts | `content/_social/*.html` (folders and files starting with `_` are data, not pages) |
 | Update the publications page | `python3 tools/update_publications.py` (rebuilds `content/explore/publications.html` from the NWO project page) |
 | Update the social feed | save posts as `.mhtml` in `linkedin/` (ignored by git), run `python3 tools/update_social.py`; see [ADDING_LINKEDIN_POSTS.md](ADDING_LINKEDIN_POSTS.md) |
+| Add new PeerTube videos | `python3 tools/update_videos.py` (writes pages to `content/explore/videos/`); see [ADDING_PEERTUBES.md](ADDING_PEERTUBES.md) |
 | Files at the site root (`robots.txt`, `sitemap_index.xml`, search-engine verification files) | `public/` (copied as they are) |
 | `/sitemap.xml` | generated from all pages; the domain comes from `CNAME` |
 
